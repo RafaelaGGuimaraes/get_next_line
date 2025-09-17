@@ -3,25 +3,121 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: rgomes-g <rgomes-g@student.42.fr>          +#+  +:+       +#+        */
+/*   By: rgomes-g <rgomes-g@student.42sp.org.br>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/20 14:07:49 by rgomes-g          #+#    #+#             */
-/*   Updated: 2025/08/20 14:10:56 by rgomes-g         ###   ########.fr       */
+/*   Created: 2025/09/15 20:01:08 by rgomes-g          #+#    #+#             */
+/*   Updated: 2025/09/15 20:01:09 by rgomes-g         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef get_next_line_H
-# define LIBFT_H
+#include "get_next_line.h"
 
-# include <stdlib.h>
-# include <unistd.h>
+char	*ft_strdup(const char *s1)
+{
+	char	*buffer;
+	size_t	len;
+	size_t	i;
 
-size_t	ft_strlen(char const *s);
+	if (!s1)
+		return (NULL);
+	len = ft_strlen(s1);
+	buffer = (char *)malloc(len + 1);
+	if (!buffer)
+		return (NULL);
+	i = 0;
+	while (s1[i] != '\0')
+	{
+		buffer[i] = s1[i];
+		i++;
+	}
+	buffer[i] = '\0';
+	return (buffer);
+}
 
-char	*ft_strchr(char const *s, int c);
+char	*free_buffer(char **buffer, char **read_buf)
+{
+	if (buffer && *buffer)
+	{
+		free(*buffer);
+		*buffer = NULL;
+	}
+	if (read_buf && *read_buf)
+	{
+		free(*read_buf);
+		*read_buf = NULL;
+	}
+	return (NULL);
+}
 
-char	*ft_strdup(char const *src);
+void	*ft_calloc(size_t nmemb, size_t size)
+{
+	size_t			len;
+	void			*buffer;
+	unsigned char	*ptr;
+	size_t			i;
 
-char	*ft_strjoin(char const *s1, char const *s2);
+	if (nmemb != 0 && size > ((size_t) - 1) / nmemb)
+		return (NULL);
+	len = nmemb * size;
+	buffer = malloc(len);
+	if (!buffer)
+		return (NULL);
+	ptr = (unsigned char *)buffer;
+	i = 0;
+	while (i < len)
+	{
+		ptr[i] = 0;
+		i++;
+	}
+	return (buffer);
+}
 
-char	*ft_substr(char const *s, unsigned int start, size_t len);
+char	*ft_strjoin(const char *s1, const char *s2)
+{
+	size_t	len_s1;
+	size_t	len_s2;
+	char	*buffer;
+	size_t	i;
+
+	if (!s1 && !s2)
+		return (NULL);
+	len_s1 = ft_strlen(s1);
+	len_s2 = ft_strlen(s2);
+	buffer = (char *)malloc(len_s1 + len_s2 + 1);
+	if (!buffer)
+		return (NULL);
+	i = 0;
+	while (*s1)
+		buffer[i++] = *s1++;
+	while (*s2)
+		buffer[i++] = *s2++;
+	buffer[len_s1 + len_s2] = '\0';
+	return (buffer);
+}
+
+char	*ft_substr(const char *s, unsigned int start, size_t len)
+{
+	size_t	slen;
+	size_t	i;
+	char	*buffer;
+
+	if (!s)
+		return (NULL);
+	slen = ft_strlen(s);
+	if (start >= slen)
+		return (ft_strdup(""));
+	if ((start + len) > slen)
+		len = slen - start;
+	buffer = (char *)malloc(len + 1);
+	if (!buffer)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		buffer[i] = s[start];
+		i++;
+		start++;
+	}
+	buffer[i] = '\0';
+	return (buffer);
+}
